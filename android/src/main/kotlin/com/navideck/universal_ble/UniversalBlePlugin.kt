@@ -1344,6 +1344,7 @@ class UniversalBlePlugin : UniversalBlePlatformChannel, BluetoothGattCallback(),
         mainThreadHandler?.post {
             callbackChannel?.onValueChanged(
                 deviceIdArg = gatt.device.address,
+                serviceIdArg = characteristic.service.uuid.toString(),
                 characteristicIdArg = characteristic.uuid.toString(),
                 valueArg = value,
                 timestampArg = System.currentTimeMillis()

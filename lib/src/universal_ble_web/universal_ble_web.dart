@@ -210,6 +210,7 @@ class UniversalBleWeb extends UniversalBlePlatform {
             );
             updateCharacteristicValue(
               deviceId,
+              service,
               characteristic,
               event.buffer.asUint8List(),
               DateTime.now().millisecondsSinceEpoch,

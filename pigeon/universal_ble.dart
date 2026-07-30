@@ -462,6 +462,7 @@ abstract class UniversalBleCallbackChannel {
 
   void onValueChanged(
     String deviceId,
+    String serviceId,
     String characteristicId,
     Uint8List value,
     int? timestamp,

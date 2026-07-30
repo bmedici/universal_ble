@@ -1252,6 +1252,7 @@ class UniversalBleCallbackChannel {
     std::function<void(const FlutterError&)>&& on_error);
   void OnValueChanged(
     const std::string& device_id,
+    const std::string& service_id,
     const std::string& characteristic_id,
     const std::vector<uint8_t>& value,
     const int64_t* timestamp,

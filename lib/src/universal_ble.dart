@@ -57,8 +57,9 @@ class UniversalBle {
   /// Characteristic value stream
   static Stream<Uint8List> characteristicValueStream(
     String deviceId,
+    String serviceId,
     String characteristicId,
-  ) => _platform.characteristicValueStream(deviceId, characteristicId);
+  ) => _platform.characteristicValueStream(deviceId, serviceId, characteristicId);
 
   /// Pairing state stream
   static Stream<bool> pairingStateStream(String deviceId) =>

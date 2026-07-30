@@ -10,6 +10,7 @@ typedef OnConnectionChange =
 typedef OnValueChange =
     void Function(
       String deviceId,
+      String serviceId,
       String characteristicId,
       Uint8List value,
       int? timestamp,

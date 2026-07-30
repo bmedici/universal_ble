@@ -26,7 +26,7 @@ abstract class UniversalBlePlatform {
 
   final _valueStreamController =
       UniversalBleStreamController<
-        ({String deviceId, String characteristicId, Uint8List value})
+        ({String deviceId, String serviceId, String characteristicId, Uint8List value})
       >();
 
   final _pairStateStreamController =
@@ -143,13 +143,16 @@ abstract class UniversalBlePlatform {
 
   Stream<Uint8List> characteristicValueStream(
     String deviceId,
+    String serviceId,
     String characteristicId,
   ) {
     final target = deviceId.toLowerCase();
+    serviceId = BleUuidParser.string(serviceId);
     characteristicId = BleUuidParser.string(characteristicId);
     return _valueStreamController.stream
         .where((e) {
           return (e.deviceId == deviceId || e.deviceId.toLowerCase() == target) &&
+              e.serviceId == serviceId &&
               e.characteristicId == characteristicId;
         })
         .map((e) => e.value);
@@ -192,18 +195,21 @@ abstract class UniversalBlePlatform {
 
   void updateCharacteristicValue(
     String deviceId,
+    String serviceId,
     String characteristicId,
     Uint8List value,
     int? timestamp,
   ) {
+    serviceId = BleUuidParser.string(serviceId);
     characteristicId = BleUuidParser.string(characteristicId);
     _valueStreamController.add((
       deviceId: deviceId,
+      serviceId: serviceId,
       characteristicId: characteristicId,
       value: value,
     ));
     try {
-      onValueChange?.call(deviceId, characteristicId, value, timestamp);
+      onValueChange?.call(deviceId, serviceId, characteristicId, value, timestamp);
     } catch (_) {}
   }
 

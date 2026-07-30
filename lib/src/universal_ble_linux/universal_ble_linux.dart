@@ -295,6 +295,7 @@ class UniversalBleLinux extends UniversalBlePlatform {
                   );
                   updateCharacteristicValue(
                     deviceId,
+                    service,
                     characteristic,
                     Uint8List.fromList(char.value),
                     DateTime.now().millisecondsSinceEpoch,

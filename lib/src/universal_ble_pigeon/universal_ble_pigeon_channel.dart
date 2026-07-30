@@ -247,10 +247,11 @@ class UniversalBlePigeonChannel extends UniversalBlePlatform
   @override
   void onValueChanged(
     String deviceId,
+    String serviceId,
     String characteristicId,
     Uint8List value,
     int? timestamp,
-  ) => updateCharacteristicValue(deviceId, characteristicId, value, timestamp);
+  ) => updateCharacteristicValue(deviceId, serviceId, characteristicId, value, timestamp);
 
   @override
   void onPairStateChange(String deviceId, bool isPaired, String? error) =>

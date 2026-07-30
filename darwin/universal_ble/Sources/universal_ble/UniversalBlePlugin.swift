@@ -718,6 +718,7 @@ private class BleCentralDarwin: NSObject, UniversalBlePlatformChannel, CBCentral
       if let characteristicValue = characteristic.value {
         callbackChannel.onValueChanged(
           deviceId: peripheral.uuid.uuidString,
+          serviceId: characteristic.service?.uuid.uuidStr ?? "",
           characteristicId: characteristic.uuid.uuidStr,
           value: FlutterStandardTypedData(bytes: characteristicValue),
           timestamp: Int64(Date().timeIntervalSince1970 * 1000)

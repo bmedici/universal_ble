@@ -6,7 +6,7 @@ import 'package:universal_ble/universal_ble.dart';
 extension BleCharacteristicExtension on BleCharacteristic {
   /// A stream of [Uint8List] that emits values received from the characteristic.
   Stream<Uint8List> get onValueReceived =>
-      UniversalBle.characteristicValueStream(_deviceId, uuid);
+      UniversalBle.characteristicValueStream(_deviceId, _serviceId, uuid);
 
   /// Subscribes to notifications for this characteristic.
   ///
